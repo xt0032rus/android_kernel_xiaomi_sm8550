@@ -12,6 +12,14 @@
 
 #define HARDWARE_PROJECT_UNKNOWN    0
 
+#define HARDWARE_PROJECT_M2        1 // nuwa
+#define HARDWARE_PROJECT_M3        2 // fuxi
+#define HARDWARE_PROJECT_M11       4 // socrates
+#define HARDWARE_PROJECT_M1        5 // ishtar
+#define HARDWARE_PROJECT_M18       6 // babylon
+#define HARDWARE_PROJECT_N11       7 // vermeer
+#define HARDWARE_PROJECT_N81A      8 // sheng
+
 typedef enum {
 	CountryCN = 0x00,
 	CountryGlobal = 0x01,
