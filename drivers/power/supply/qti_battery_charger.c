@@ -1557,7 +1557,7 @@ static ssize_t quick_charge_type_show(struct class *c,
 	      wls_present = val.intval;
 	else
 	      wls_present = 0;
-	pr_err("wls_present: %d\n", wls_present);
+	pr_debug("wls_present: %d\n", wls_present);
 	}
 	if(wls_present) {
 		if(power_max >= 30) {
@@ -5187,7 +5187,7 @@ static void generate_xm_charge_uvent(struct work_struct *work)
 	struct psy_state *pst = &bcdev->psy_list[PSY_TYPE_WLS];
 	int prop_id, rc;
 
-	dev_err(bcdev->dev,"%s+++", __func__);
+	dev_dbg(bcdev->dev, "%s+++", __func__);
 
 	kobject_uevent_env(&bcdev->dev->kobj, KOBJ_CHANGE, NULL);
 
@@ -5527,10 +5527,9 @@ static int add_xiaomi_uevent(struct device *dev, struct kobj_uevent_env *env)
 
 	/*add our prop end*/
 
-	dev_err(bcdev->dev,"currnet uevent info :");
-	for(i = 0; i < env->envp_idx; ++i){
-	      dev_err(bcdev->dev," %s ", env->envp[i]);
-	}
+	dev_dbg(bcdev->dev, "current uevent info:");
+	for (i = 0; i < env->envp_idx; ++i)
+		dev_dbg(bcdev->dev, " %s ", env->envp[i]);
 
 	free_page((unsigned long)prop_buf);
 	return 0;

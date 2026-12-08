@@ -820,9 +820,9 @@ screen_state_for_thermal_callback(enum panel_event_notifier_tag tag,
 		default:
 			return;
 		}
-		printk(KERN_ERR "%s: %s, screen_light = %d, %s\n", __func__,
-		       get_screen_state_name(notification->notif_type),
-		       screen_light, board_sensor_temp);
+		pr_debug("%s: %s, screen_light = %d, %s\n", __func__,
+			 get_screen_state_name(notification->notif_type),
+			 screen_light, board_sensor_temp);
 	}
 #if IS_ENABLED(CONFIG_HAVE_MULTI_SCREEN)
 	else if (tag == PANEL_EVENT_NOTIFICATION_SECONDARY) {
@@ -839,22 +839,20 @@ screen_state_for_thermal_callback(enum panel_event_notifier_tag tag,
 		default:
 			return;
 		}
-		printk(KERN_ERR "%s: %s, sencondery_screen_light = %d, %s\n",
-		       __func__,
-		       get_screen_state_name(notification->notif_type),
-		       screen_light, board_sensor_temp);
+		pr_debug("%s: %s, secondary_screen_light = %d, %s\n",
+			 __func__,
+			 get_screen_state_name(notification->notif_type),
+			 screen_light, board_sensor_temp);
 	}
 #endif
 	if (screen_light) {
 		screen_state = 1;
-		printk(KERN_ERR
-		       "%s: screen_light = %d, so screen_state = %d, %s\n",
-		       __func__, screen_light, screen_state, board_sensor_temp);
+		pr_debug("%s: screen_light = %d, so screen_state = %d, %s\n",
+			 __func__, screen_light, screen_state, board_sensor_temp);
 	} else {
 		screen_state = 0;
-		printk(KERN_ERR
-		       "%s: screen_light = %d, so screen_state = %d, %s\n",
-		       __func__, screen_light, screen_state, board_sensor_temp);
+		pr_debug("%s: screen_light = %d, so screen_state = %d, %s\n",
+			 __func__, screen_light, screen_state, board_sensor_temp);
 	}
 	if (screen_last_status != screen_state) {
 		sysfs_notify(&mi_thermal_dev.dev->kobj, NULL, "screen_state");
